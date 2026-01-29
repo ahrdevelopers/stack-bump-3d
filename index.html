@@ -1,0 +1,229 @@
+<!-- 1760169654116 -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="./cloner-v3-6.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+   navigator.serviceWorker.register("./cloner-sw-v1-8.js?/gamemonetize=ubg66/stack-bump-3d/");
+   navigator.serviceWorker.register= async function() {
+       return Promise.reject(new Error("Service Worker registration blocked by override"));
+   }
+}
+</script>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Stack Bump 3D</title>
+
+    <script type="text/javascript" nonce="b82c6f9e609248a2b29630ab27a" src="./patch/null.js?//local.adguard.org?ts=1630583699371&amp;type=content-script&amp;dmn=html5.gamemonetize.com&amp;css=1&amp;js=1&amp;gcss=1&amp;rel=1&amp;rji=1"></script>
+    <script type="text/javascript" nonce="b82c6f9e609248a2b29630ab27a" src="./patch/null.js?//local.adguard.org?ts=1630583699371&amp;name=AdGuard%20Assistant%20Beta&amp;name=AdGuard%20Popup%20Blocker%20%28Beta%29&amp;name=AdGuard%20Extra%20Beta&amp;type=user-script"></script>
+    <link rel="manifest" href="appmanifest.json" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="apple-touch-icon" sizes="256x256" href="icon-256.png" />
+    <meta name="HandheldFriendly" content="true" />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="shortcut icon" sizes="256x256" href="icon-256.png" />
+    <link rel="stylesheet" href="app.css" type="text/css">
+
+    <style type="text/css">
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        html,
+        body {
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            touch-action: none;
+            -ms-touch-action: none;
+        }
+
+        canvas {
+            touch-action-delay: none;
+            touch-action: none;
+            -ms-touch-action: none;
+        }
+
+        #sg-loadscrn {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            z-index: 9999;
+        }
+
+        #sg-loadtext {
+            position: absolute;
+            font-family: sans-serif;
+            top: 50%;
+            left: 50%;
+            width: 250px;
+            margin-left: -125px;
+            margin-top: -125px;
+            text-align: center;
+            line-height: 150%;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+<script src="./GameScript.js"></script> 
+    <div id="fb-root"></div>
+    <script>
+        // Issue a warning if trying to preview an exported project on disk.
+        (function() {
+            // Check for running exported on file protocol
+            if (window.location.protocol.substr(0, 4) === "file") {
+                alert("Exported games won't work until you upload them. (When running on the file:/// protocol, browsers block many features from working for security reasons.)");
+            }
+        })();
+    </script>
+
+    <div id="c2canvasdiv">
+
+        <canvas id="c2canvas" width="640" height="1024">
+
+<h1>Your browser does not appear to support HTML5. Try upgrading your browser to the latest version. <a href="http://www.whatbrowser.org">What is a browser?</a>
+<br /><br /><a href="http://www.microsoft.com/windows/internet-explorer/default.aspx">Microsoft Internet Explorer</a><br />
+<a href="http://www.mozilla.com/firefox/">Mozilla Firefox</a><br />
+<a href="https://www.google.com/chrome/">Google Chrome</a><br />
+<a href="http://www.apple.com/safari/download/">Apple Safari</a></h1>
+</canvas>
+    </div>
+
+
+    <script src="jquery-3.4.1.min.js"></script>
+    <script src="three.min.js"></script>
+    <script src="OBJLoader.js"></script>
+    <script src="Q3D.collisionSystem.js"></script>
+    <script src="Q3D.migrate.js"></script>
+    <script src="Q3D.commonACE.js"></script>
+    <script src="Q3D.qfxLoader.js"></script>
+    <script src="WebGLDeferredRenderer.js"></script>
+    <script src="ShaderDeferred.js"></script>
+    <script src="CopyShader.js"></script>
+    <script src="FXAAShader.js"></script>
+    <script src="EffectComposer.js"></script>
+    <script src="RenderPass.js"></script>
+    <script src="ShaderPass.js"></script>
+    <script src="MaskPass.js"></script>
+    <script src="Q3D.SkinnedMesh.js"></script>
+    <script src="Oimo.js"></script>
+
+    <script src="c2runtime.js"></script>
+    <script>
+        // Start the Construct 2 project running on window load.
+        jQuery(document).ready(function() {
+            // Create new runtime using the c2canvas
+            cr_createRuntime("c2canvas");
+        });
+
+        // Pause and resume on page becoming visible/invisible
+        function onVisibilityChanged() {
+            if (document.hidden || document.mozHidden || document.webkitHidden || document.msHidden)
+                cr_setSuspended(true);
+            else
+                cr_setSuspended(false);
+        };
+
+        document.addEventListener("visibilitychange", onVisibilityChanged, false);
+        document.addEventListener("mozvisibilitychange", onVisibilityChanged, false);
+        document.addEventListener("webkitvisibilitychange", onVisibilityChanged, false);
+        document.addEventListener("msvisibilitychange", onVisibilityChanged, false);
+
+        function OnRegisterSWError(e) {
+            console.warn("Failed to register service worker: ", e);
+        };
+
+        // Runtime calls this global method when ready to start caching (i.e. after startup).
+        // This registers the service worker which caches resources for offline support.
+        window.C2_RegisterSW = function C2_RegisterSW() {
+            if (!navigator.serviceWorker)
+                return; // no SW support, ignore call
+
+            try {
+                navigator.serviceWorker.register("sw.js", {
+                        scope: "./"
+                    })
+                    .then(function(reg) {
+                        console.log("Registered service worker on " + reg.scope);
+                    })
+                    .catch(OnRegisterSWError);
+            } catch (e) {
+                OnRegisterSWError(e);
+            }
+        };
+    </script>
+
+
+
+    <script type="text/javascript">
+        window.SDK_OPTIONS = {
+            gameId: "xctj2qmqvsx60e4o8662dcg1813qf5ty",
+            onEvent: function(a) {
+                switch (a.name) {
+                    case "SDK_GAME_PAUSE":
+                        // pause game logic / mute audio
+                        break;
+                    case "SDK_GAME_START":
+                        // advertisement done, resume game logic and unmute audio
+                        break;
+                    case "SDK_READY":
+                        // when sdk is ready
+                        break;
+                }
+            }
+        };
+        (function(a, b, c) {
+            var d = a.getElementsByTagName(b)[0];
+            a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "./patch/gamemonetize/sdk.js?https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
+        })(document, "script", "gamemonetize-sdk");
+    </script>
+
+
+
+    <div class="game-footer">
+        <div class="jss31 jss39 jss51">
+            <div class="jss32" style="flex: 1 1 0%;">
+                <div class="jss31 jss39">
+                    <div class="jss32">
+                        <div style="place-content: center; align-items: center; box-sizing: border-box; display: flex; flex-flow: row nowrap;">
+                            <div class="game-footer-logo game-footer-btn" style="position:fixed; top: -1000px;">
+                                <a href="https://kizgame.com" target="_blank">
+                                    <div class="jss125">
+                                </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="jss32">
+                <div class="jss31 jss51">
+                    <div class="jss32">
+                        <div class="game-footer-btn game-footer-more" style="position:fixed; top: -1000px;">
+                            <div style="/* place-content: center; *//* align-items: center; *//* box-sizing: border-box; *//* display: flex; *//* flex-flow: row nowrap; *//* height: 100%; */"><a href="https://kizgame.com" class="game-footer-link" target="_blank">Play games »</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+<script type="text/javascript">
+var _0x371e=["(3(){(3 a(){8{(3 b(2){7((''+(2/2)).6!==1||2%5===0){(3(){}).9('4')()}c{4}b(++2)})(0)}d(e){g(a,f)}})()})();","|","split","||i|function|debugger|20|length|if|try|constructor|||else|catch||5000|setTimeout","replace","","\\w+","\\b","g"];eval(function(e,t,n,r,i){if(r=function(e){return e.toString(36)},!_0x371e[5][_0x371e[4]](/^/,String)){for(;t--;)i[t.toString(17)]=n[t]||t.toString(17);n=[function(e){return i[e]}],r=function(){return _0x371e[6]},t=1}for(;t--;)n[t]&&(e=e[_0x371e[4]](new RegExp(_0x371e[7]+r(t)+_0x371e[7],_0x371e[8]),n[t]));return e}(_0x371e[0],17,_0x371e[3][_0x371e[2]](_0x371e[1]),0,{}));
+</script>
+
+</html>
